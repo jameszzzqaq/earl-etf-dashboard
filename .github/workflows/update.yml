@@ -10,8 +10,10 @@ on:
   # 本仓库是「云端单写」：没有任何本机计划任务往这里推，template.html 与 index.html
   # 始终由同一次构建产出，因此不存在上述冲突。
   # 另：Action 的提交已包含 version.txt，版本探针能正常推进。
-  schedule:
-    - cron: '30 10 * * *'   # 18:30 北京 每天一次
+  # 定时调度已迁移至 invest-hub Cloudflare Worker Cron（UTC 10:30 每日 = 北京时间 18:30）
+  # 经 workflow_dispatch 准点触发，避免 GitHub Actions schedule 排队延迟或丢跑。
+  # schedule:
+  #   - cron: '30 10 * * *'   # 18:30 北京 每天一次
   workflow_dispatch:   # 手动触发
 
 permissions:
